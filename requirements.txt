@@ -1,0 +1,12 @@
+pandas
+openpyxl
+xlrd
+pdfplumber
+python-dotenv
+tqdm
+sentence-transformers
+scikit-learn
+faiss-cpu
+openai
+huggingface-hub
+PyPDF2
