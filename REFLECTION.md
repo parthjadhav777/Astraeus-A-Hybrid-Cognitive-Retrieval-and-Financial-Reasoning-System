@@ -39,7 +39,7 @@ A real analyst would likely notice:
 | Tool | Role |
 |------|------|
 | **Google Gemini** (`gemini-2.5-flash`) | Query classification (JSON) and financial analysis |
-| **Cursor / AI coding assistants** | Architecture, implementation, tests, documentation |
+| **AI/LLM (ChatGPT)** | Research for Architecture choice, coding assistance |
 | **sentence-transformers** | Embeddings (`all-MiniLM-L6-v2`) and cross-encoder reranking |
 | **scikit-learn / FAISS** | BM25-style sparse search and vector index |
 
@@ -51,8 +51,6 @@ A real analyst would likely notice:
 - Citation formatting and response layout (`response_formatter.py`)  
 - Memory-based follow-up resolution  
 - Classifier prompt JSON escaping and PDF/Excel modality overrides  
-- Gemini client retries on 429 rate limits; model name updates (`gemini-1.5-pro` → `gemini-2.5-flash`)  
-- Acceptance test suite and six sample conversations in `samples/`  
-- Removal of optional web UI in favor of CLI-only submission  
+- Acceptance test suite and six sample conversations in `samples/`   
 
 The LLM is used where language understanding adds value; retrieval, routing, citations, and file generation are deterministic application logic.
