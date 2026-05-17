@@ -27,21 +27,31 @@ class QueryClassifier:
         return output
 
     def _infer_type(self, text: str) -> str:
+        if any(token in text for token in ("what caused", "did that", "continue in", "same metric", "that decline")):
+            return "followup_query"
         if "export" in text or "excel" in text:
             return "export_request"
+        if ("pdf" in text or "report" in text) and any(
+            word in text for word in ("generate", "create", "build", "produce", "downloadable")
+        ):
+            return "report_generation"
         if "generate" in text or "report" in text:
             return "report_generation"
+        if "growth" in text or "calculate" in text or "compute" in text or "delta" in text:
+            return "metric_computation"
         if "why" in text or "cause" in text or "explain" in text:
             if "compare" in text or "between" in text:
                 return "comparative_analysis"
             return "root_cause_analysis"
         if "compare" in text or "versus" in text or " vs " in text:
             return "comparative_analysis"
-        if "trend" in text or "react" in text or "follow" in text or "movement" in text:
+        if "trend" in text or "react" in text or "follow" in text or "movement" in text or "stock" in text:
             return "trend_analysis"
-        if "summary" in text or "summarize" in text or "overview" in text or "review" in text:
+        if "summarize" in text or "summary" in text or "overview" in text or "review" in text:
             return "executive_summary"
-        if re.search(r"q[1-4]|fy\d{2}|quarter", text):
+        if re.search(r"q[1-4]|fy\d{2}|quarter", text) and "what" in text:
+            return "factual_lookup"
+        if re.search(r"q[1-4]", text):
             return "factual_lookup"
         return "factual_lookup"
 
