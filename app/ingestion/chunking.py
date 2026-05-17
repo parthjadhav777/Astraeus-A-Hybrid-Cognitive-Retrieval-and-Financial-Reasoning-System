@@ -1,9 +1,21 @@
 import re
-from typing import Dict, List
+from typing import Dict, List, Optional
+
+MDA_KEYWORDS = ("management discussion", "md&a", "operational review", "business outlook")
+RISK_KEYWORDS = ("risk factors", "risk management", "principal risks")
+TABLE_LINE_PATTERN = re.compile(r"^\s*[\d$%,.\-]+\s+[\d$%,.\-]+")
 
 
 class FinancialChunk:
-    def __init__(self, content: str, source: str, quarter: str = None, section: str = None, page: int = None, chunk_type: str = None):
+    def __init__(
+        self,
+        content: str,
+        source: str,
+        quarter: str = None,
+        section: str = None,
+        page: int = None,
+        chunk_type: str = None,
+    ):
         self.content = content
         self.source = source
         self.quarter = quarter
@@ -25,9 +37,6 @@ class FinancialChunk:
 class Chunker:
     HEADER_PATTERN = re.compile(r"^[A-Z0-9 .&/-]{8,}$")
 
-    def __init__(self):
-        pass
-
     def chunk_text(self, text: str, source: str, section: str = None, page: int = None) -> List[FinancialChunk]:
         normalized = text.replace("\r", "")
         blocks = [block.strip() for block in re.split(r"\n{2,}", normalized) if block.strip()]
@@ -41,15 +50,18 @@ class Chunker:
                 continue
 
             content = self._clean_block(block)
-            if content:
-                chunks.append(FinancialChunk(
-                    content=content,
-                    source=source,
-                    quarter=None,
-                    section=current_section,
-                    page=page,
-                    chunk_type="commentary",
-                ))
+            if not content:
+                continue
+
+            chunk_type = self._infer_chunk_type(content, current_section)
+            chunks.append(FinancialChunk(
+                content=content,
+                source=source,
+                quarter=None,
+                section=current_section,
+                page=page,
+                chunk_type=chunk_type,
+            ))
 
         return chunks
 
@@ -72,3 +84,22 @@ class Chunker:
     def _clean_block(self, block: str) -> str:
         lines = [line.strip() for line in block.splitlines() if line.strip()]
         return " ".join(lines)
+
+    def _infer_chunk_type(self, content: str, section: str) -> str:
+        section_lower = (section or "").lower()
+        content_lower = content.lower()
+        if any(keyword in section_lower or keyword in content_lower for keyword in MDA_KEYWORDS):
+            return "commentary"
+        if any(keyword in section_lower for keyword in RISK_KEYWORDS):
+            return "commentary"
+        if self._looks_like_table(content):
+            return "table"
+        return "commentary"
+
+    @staticmethod
+    def _looks_like_table(content: str) -> bool:
+        lines = [line for line in content.splitlines() if line.strip()]
+        if len(lines) < 2:
+            return False
+        table_like = sum(1 for line in lines if TABLE_LINE_PATTERN.search(line))
+        return table_like >= max(2, len(lines) // 2)
