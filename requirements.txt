@@ -10,3 +10,7 @@ faiss-cpu
 openai
 huggingface-hub
 PyPDF2
+google-generativeai
+reportlab
+flask
+flask-cors
