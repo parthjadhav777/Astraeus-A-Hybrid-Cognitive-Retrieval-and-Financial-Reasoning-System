@@ -1,0 +1,251 @@
+{
+  "timestamp": "2026-05-17T13:09:29.034732",
+  "passed": 6,
+  "total": 6,
+  "all_passed": true,
+  "results": [
+    {
+      "name": "All 7 documents present and ingested",
+      "pass": true,
+      "details": {
+        "files_on_disk": [
+          "500209.csv",
+          "ifrs-usd-press-release_q1.pdf",
+          "ifrs-usd-press-release_q2.pdf",
+          "ifrs-usd-press-release_q3.pdf",
+          "ifrs-usd-press-release_q4.pdf",
+          "infosys-ar-25.pdf",
+          "investor-sheet.xls"
+        ],
+        "missing_files": [],
+        "chunk_count": 1774,
+        "sources_in_index": [
+          "500209.csv",
+          "ifrs-usd-press-release_q1.pdf",
+          "ifrs-usd-press-release_q2.pdf",
+          "ifrs-usd-press-release_q3.pdf",
+          "ifrs-usd-press-release_q4.pdf",
+          "infosys-ar-25.pdf",
+          "investor-sheet.xls"
+        ]
+      }
+    },
+    {
+      "name": "Citations on factual lookup",
+      "query": "What was Q3 revenue?",
+      "pass": true,
+      "modality": "markdown",
+      "artifact_path": null,
+      "cited_sources": [
+        "ifrs-usd-press-release_q3.pdf",
+        "investor-sheet.xls"
+      ],
+      "classification": {
+        "query_type": "factual_lookup",
+        "tasks": [
+          "task_factual_lookup"
+        ],
+        "entities": [
+          "revenue"
+        ],
+        "quarters": [
+          "Q3"
+        ],
+        "requires_calculation": false,
+        "requires_semantic_context": true,
+        "requires_timeseries": false,
+        "suggested_output": "markdown"
+      },
+      "resolution": null,
+      "checks": {
+        "has_citations_section": true,
+        "cited_at_least_one_doc": true,
+        "cited_min_sources": true,
+        "cross_doc_types": true,
+        "includes_csv": true,
+        "modality_is": true,
+        "artifact_exists": true,
+        "artifact_ext": true,
+        "follow_up_resolved": true
+      },
+      "response_preview": "# Analyst-Oriented Financial Summary\n\n## Key Findings\n\nEvidence Extraction:\n- Unnamed: 0:  | Index: Disaggregate revenue information- Q3 21 | Unnamed: 2:  | Unnamed: 3:  | Unnamed: 4:  | Unnamed: 5:  | Unnamed: 6:  | Unnamed: 7:  | Unnamed: 8:  | Unnamed: 9:  | Unnamed: 10: (Dollars in millions)\n- Unnamed: 0:  | Index: Disaggregate revenue information- Q3 20 | Unnamed: 2:  | Unnamed: 3:  | Unnamed: 4:  | Unnamed: 5:  | Unnamed: 6:  | Unnamed: 7:  | Unnamed: 8:  | Unnamed: 9:  | Unnamed: 10: (Dol"
+    },
+    {
+      "name": "Cross-document retrieval (PDF + CSV)",
+      "query": "Did Q3 revenue performance align with Infosys stock price movement in FY26?",
+      "pass": true,
+      "modality": "markdown",
+      "artifact_path": null,
+      "cited_sources": [
+        "500209.csv",
+        "ifrs-usd-press-release_q2.pdf",
+        "ifrs-usd-press-release_q3.pdf",
+        "investor-sheet.xls"
+      ],
+      "classification": {
+        "query_type": "trend_analysis",
+        "tasks": [
+          "task_trend_analysis"
+        ],
+        "entities": [
+          "revenue"
+        ],
+        "quarters": [
+          "Q3",
+          "FY26"
+        ],
+        "requires_calculation": true,
+        "requires_semantic_context": true,
+        "requires_timeseries": true,
+        "suggested_output": "markdown"
+      },
+      "resolution": null,
+      "checks": {
+        "has_citations_section": true,
+        "cited_at_least_one_doc": true,
+        "cited_min_sources": true,
+        "cross_doc_types": true,
+        "includes_csv": true,
+        "modality_is": true,
+        "artifact_exists": true,
+        "artifact_ext": true,
+        "follow_up_resolved": true
+      },
+      "response_preview": "# Analyst-Oriented Financial Summary\n\n## Key Findings\n\nEvidence Extraction:\n- IFRISF R\u2013S U \u2013S UDS D PresPsr eRsse lReealseea se Strosn3g1 Q\\ 3 Performance: Sequential Revenue Growth of 0.6% in CC, Large Deal Wins of $4.8 billion Revenue Guidance for FY 26 revised to 3.0%-3.5% Bengaluru, India \u2013 January 14, 2026: Info\n- IFRISF R\u2013S U \u2013S UDS D PresPsr eRsse lReealseea se 1\\ e Quarterly revenue crosses $5 bn mark; Second consecutive quarter of strong performance Revenue growth of 2.2% sequentially i"
+    },
+    {
+      "name": "PDF output (report)",
+      "query": "Generate a quarterly performance summary report for FY26",
+      "pass": true,
+      "modality": "pdf",
+      "artifact_path": "C:\\Users\\Santosh Jadhav\\Desktop\\Auxo AI Assignment\\reports\\Generate_a_quarterly_performance_summary_report_for_FY26.pdf",
+      "cited_sources": [
+        "ifrs-usd-press-release_q1.pdf",
+        "ifrs-usd-press-release_q2.pdf",
+        "ifrs-usd-press-release_q3.pdf"
+      ],
+      "classification": {
+        "query_type": "report_generation",
+        "tasks": [
+          "task_report_generation"
+        ],
+        "entities": [],
+        "quarters": [
+          "FY26"
+        ],
+        "requires_calculation": false,
+        "requires_semantic_context": false,
+        "requires_timeseries": false,
+        "suggested_output": "pdf"
+      },
+      "resolution": null,
+      "checks": {
+        "has_citations_section": true,
+        "cited_at_least_one_doc": true,
+        "cited_min_sources": true,
+        "cross_doc_types": true,
+        "includes_csv": true,
+        "modality_is": true,
+        "artifact_exists": true,
+        "artifact_ext": true,
+        "follow_up_resolved": true
+      },
+      "response_preview": "# Analyst-Oriented Financial Summary\n\n## Key Findings\n\nEvidence Extraction:\n- IFRISF R\u2013S U \u2013S UDS D PresPsr eRsse lReealseea se 1\\ e Quarterly revenue crosses $5 bn mark; Second consecutive quarter of strong performance Revenue growth of 2.2% sequentially in Q2 and 3.3% in H1 in CC; Large deal TCV at $3.1 Bn and FCF\n- IFRISF R\u2013S U \u2013S UDS D PresPsr eRsse lReealseea se Strosn3g1 Q\\ 3 Performance: Sequential Revenue Growth of 0.6% in CC, Large Deal Wins of $4.8 billion Revenue Guidance for FY 26 re"
+    },
+    {
+      "name": "Excel output (export)",
+      "query": "Export employee headcount trends to Excel",
+      "pass": true,
+      "modality": "excel",
+      "artifact_path": "C:\\Users\\Santosh Jadhav\\Desktop\\Auxo AI Assignment\\exports\\Export_employee_headcount_trends_to_Excel.xlsx",
+      "cited_sources": [
+        "ifrs-usd-press-release_q2.pdf",
+        "ifrs-usd-press-release_q3.pdf",
+        "infosys-ar-25.pdf",
+        "investor-sheet.xls"
+      ],
+      "classification": {
+        "query_type": "export_request",
+        "tasks": [
+          "task_export_request"
+        ],
+        "entities": [],
+        "quarters": [],
+        "requires_calculation": false,
+        "requires_semantic_context": false,
+        "requires_timeseries": false,
+        "suggested_output": "excel"
+      },
+      "resolution": null,
+      "checks": {
+        "has_citations_section": true,
+        "cited_at_least_one_doc": true,
+        "cited_min_sources": true,
+        "cross_doc_types": true,
+        "includes_csv": true,
+        "modality_is": true,
+        "artifact_exists": true,
+        "artifact_ext": true,
+        "follow_up_resolved": true
+      },
+      "response_preview": "# Analyst-Oriented Financial Summary\n\n## Key Findings\n\nEvidence Extraction:\n- Unnamed: 0:  | Unnamed: 1: 6 | Back to Index: Revenue per employee- consolidated | Unnamed: 3: 52.6 | Unnamed: 4: 52.4 | Unnamed: 5: 52.7 | Unnamed: 6: 52.3 | Unnamed: 7: 52.3 | Unnamed: 8: 51.7 | Unnamed: 9: 51.2 | Unnamed: 10: 50.5 | Unna\n- 162 Infosys Integrated Annual Report 2024-25 IV. Employees 20. Details as at the end of financial year: a. Employees and workers (including differently-abled): S. No. Particulars "
+    },
+    {
+      "name": "Follow-up question uses memory",
+      "query": "Why did it decline?",
+      "pass": true,
+      "modality": "markdown",
+      "artifact_path": null,
+      "cited_sources": [
+        "ifrs-usd-press-release_q4.pdf",
+        "infosys-ar-25.pdf",
+        "investor-sheet.xls"
+      ],
+      "classification": {
+        "query_type": "root_cause_analysis",
+        "tasks": [
+          "task_extract_drivers",
+          "task_synthesize_reasoning"
+        ],
+        "entities": [
+          "operating margin",
+          "margin"
+        ],
+        "quarters": [],
+        "requires_calculation": false,
+        "requires_semantic_context": true,
+        "requires_timeseries": false,
+        "suggested_output": "markdown"
+      },
+      "resolution": {
+        "original_query": "Why did it decline?",
+        "resolved_query": "Why did operating margin decline?",
+        "resolved_entities": [
+          "operating margin",
+          "margin"
+        ],
+        "resolved_period": "Q2",
+        "replacements": [
+          "metric=operating margin"
+        ],
+        "is_follow_up": true
+      },
+      "checks": {
+        "has_citations_section": true,
+        "cited_at_least_one_doc": true,
+        "cited_min_sources": true,
+        "cross_doc_types": true,
+        "includes_csv": true,
+        "modality_is": true,
+        "artifact_exists": true,
+        "artifact_ext": true,
+        "follow_up_resolved": true
+      },
+      "response_preview": "# Analyst-Oriented Financial Summary\n\n## Key Findings\n\nEvidence Extraction:\n- IFRS \u2013 USD Press Release \u201cFY 26 was a year of disciplined execution and financial resilience reflecting in 21% adjusted operating margin and healthy free cash flow of $3.7 billion. Savings from Project Maximus enabled us to invest in strate\n- Performance overview Letter to the Shareholder Dear shareholder, Financial year 2025 was another year of strong execution During the year, Infosys was recognized as a top 100 most",
+      "prior_query": "Compare Q2 and Q4 operating margins",
+      "prior_cited": [
+        "investor-sheet.xls"
+      ]
+    }
+  ]
+}

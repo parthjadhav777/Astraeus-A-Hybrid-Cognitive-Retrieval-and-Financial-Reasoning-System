@@ -1,0 +1,77 @@
+[
+  {
+    "id": "01_pdf_fy26_executive_summary",
+    "modality": "pdf",
+    "expected_modality": "pdf",
+    "pass": true,
+    "artifact": "samples\\artifacts\\01_pdf_fy26_executive_summary.pdf",
+    "sources": [
+      "ifrs-usd-press-release_q1.pdf",
+      "ifrs-usd-press-release_q2.pdf",
+      "ifrs-usd-press-release_q3.pdf"
+    ],
+    "markdown": "samples\\01_pdf_fy26_executive_summary.md"
+  },
+  {
+    "id": "03_pdf_investment_briefing",
+    "modality": "pdf",
+    "expected_modality": "pdf",
+    "pass": true,
+    "artifact": "samples\\artifacts\\03_pdf_investment_briefing.pdf",
+    "sources": [
+      "ifrs-usd-press-release_q1.pdf",
+      "ifrs-usd-press-release_q2.pdf",
+      "ifrs-usd-press-release_q3.pdf"
+    ],
+    "markdown": "samples\\03_pdf_investment_briefing.md"
+  },
+  {
+    "id": "04_excel_employee_trends",
+    "modality": "excel",
+    "expected_modality": "excel",
+    "pass": true,
+    "artifact": "samples\\artifacts\\04_excel_employee_trends.xlsx",
+    "sources": [
+      "infosys-ar-25.pdf",
+      "investor-sheet.xls"
+    ],
+    "markdown": "samples\\04_excel_employee_trends.md"
+  },
+  {
+    "id": "05_excel_revenue_pl_metrics",
+    "modality": "excel",
+    "expected_modality": "excel",
+    "pass": true,
+    "artifact": "samples\\artifacts\\05_excel_revenue_pl_metrics.xlsx",
+    "sources": [
+      "ifrs-usd-press-release_q2.pdf",
+      "infosys-ar-25.pdf"
+    ],
+    "markdown": "samples\\05_excel_revenue_pl_metrics.md"
+  },
+  {
+    "id": "06_excel_margin_comparison",
+    "modality": "excel",
+    "expected_modality": "excel",
+    "pass": true,
+    "artifact": "samples\\artifacts\\06_excel_margin_comparison.xlsx",
+    "sources": [
+      "ifrs-usd-press-release_q2.pdf",
+      "investor-sheet.xls"
+    ],
+    "markdown": "samples\\06_excel_margin_comparison.md"
+  },
+  {
+    "id": "02_pdf_margin_trend_review",
+    "modality": "pdf",
+    "expected_modality": "pdf",
+    "pass": true,
+    "artifact": "samples\\artifacts\\02_pdf_margin_trend_review.pdf",
+    "sources": [
+      "ifrs-usd-press-release_q1.pdf",
+      "infosys-ar-25.pdf",
+      "investor-sheet.xls"
+    ],
+    "markdown": "samples\\02_pdf_margin_trend_review.md"
+  }
+]
