@@ -1,3 +1,5 @@
+.env
+.env.local
 __pycache__/
 *.pyc
 *.pyo
@@ -7,6 +9,4 @@ env/
 venv/
 .logs/
 logs/
-reports/
-exports/
 .DS_Store

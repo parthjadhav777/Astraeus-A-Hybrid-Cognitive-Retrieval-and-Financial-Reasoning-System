@@ -1,0 +1,29 @@
+Generate a quarterly performance summary report for FY26
+
+# Analyst-Oriented Financial Summary
+
+## Key Findings
+
+## FY26 Quarterly Performance Summary Report
+
+### 1. Evidence Extraction
+
+*   **Q1 FY26:**
+    *   "Industry-leading Sequential Growth of 2.6% in CC" [ifrs-usd-press-release_q1.pdf]
+    *   "Large Deal Wins at $3.8 Billion with 
+
+## Recommendation
+
+Validate figures against source filings and exported artifacts.
+
+## Citations
+
+- [ifrs-usd-press-release_q2.pdf | FY26 | unknown | p.1]: IFRISF R–S U –S UDS D PresPsr eRsse lReealseea se 1\ e Quarterly revenue crosses $5 bn mark; Second consecutive quarter of strong performance Revenue growth of...
+- [ifrs-usd-press-release_q3.pdf | FY26 | unknown | p.1]: IFRISF R–S U –S UDS D PresPsr eRsse lReealseea se Strosn3g1 Q\ 3 Performance: Sequential Revenue Growth of 0.6% in CC, Large Deal Wins of $4.8 billion Revenue G...
+- [ifrs-usd-press-release_q1.pdf | FY26 | unknown | p.1]: IFRS – USD IFRS – USD Press Release Press Release 1\ e Industry-leading Sequential Growth of 2.6% in CC, Driven by Differentiated Value Proposition in Enterpris...
+
+
+Citations:
+- ifrs-usd-press-release_q2.pdf
+- ifrs-usd-press-release_q3.pdf
+- ifrs-usd-press-release_q1.pdf
